@@ -152,7 +152,7 @@ return {
             end
           end
 
-          client.config.settings.Lua = vim.tbl_deep_extend('force', client.config.settings.Lua, {
+          client.config.settings.Lua = vim.tbl_deep_extend('force', client.config.settings.Lua --[[@as table]], {
             runtime = {
               version = 'LuaJIT',
               path = { 'lua/?.lua', 'lua/?/init.lua' },
@@ -161,7 +161,7 @@ return {
               checkThirdParty = false,
               -- NOTE: this is a lot slower and will cause issues when working on your own configuration.
               --  See https://github.com/neovim/nvim-lspconfig/issues/3189
-              library = vim.tbl_extend('force', vim.api.nvim_get_runtime_file('', true), {
+              library = vim.list_extend(vim.api.nvim_get_runtime_file('', true), {
                 '${3rd}/luv/library',
                 '${3rd}/busted/library',
               }),
@@ -173,6 +173,21 @@ return {
         },
       },
       lemminx = {},
+      bashls = {
+        filetypes = { 'sh', 'bash' },
+        settings = {
+          bashIde = {
+            globPattern = '**/*@(.sh|.inc|.bash|.command)',
+            -- Let ShellCheck follow source statements.
+            shellcheckArguments = { '--external-sources' },
+            shfmt = {
+              caseIndent = true,
+              binaryNextLine = true,
+              spaceRedirects = true,
+            },
+          },
+        },
+      },
     }
 
     -- Ensure the servers and tools above are installed

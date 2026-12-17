@@ -1,6 +1,15 @@
 return {
-  'mrjones2014/smart-splits.nvim',
-  config = function()
+  'smart-splits-nvim/smart-splits.nvim',
+  version = '^3.0.0',
+  dependencies = {
+    { 'smart-splits-nvim/backend-tmux', main = 'smart-splits-backend-tmux' },
+  },
+  opts = {
+    mux = { backend = 'smart-splits-backend-tmux' },
+    move = { at_edge = 'wrap' },
+  },
+  config = function(_, opts)
+    require('smart-splits').setup(opts)
     -- recommended mappings
     -- resizing splits
     -- these keymaps will also accept a range,
@@ -14,7 +23,7 @@ return {
     vim.keymap.set('n', '<C-j>', require('smart-splits').move_cursor_down)
     vim.keymap.set('n', '<C-k>', require('smart-splits').move_cursor_up)
     vim.keymap.set('n', '<C-l>', require('smart-splits').move_cursor_right)
-    vim.keymap.set('n', '<C-\\>', require('smart-splits').move_cursor_previous)
+    -- vim.keymap.set('n', '<C-\\>', require('smart-splits').move_cursor_previous)
     -- swapping buffers between windows
     -- vim.keymap.set('n', '<leader><leader>h', require('smart-splits').swap_buf_left)
     -- vim.keymap.set('n', '<leader><leader>j', require('smart-splits').swap_buf_down)
